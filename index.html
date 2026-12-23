@@ -53,6 +53,13 @@ th{background:#f9fafb}
 .bn{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 2px;z-index:40;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .bn button{border:0;background:transparent;font-family:inherit;font-size:.75rem;color:#6b7280;padding:8px 2px;cursor:pointer}
 .bn button.on{color:#4f46e5;font-weight:bold}
+.supbg{background:linear-gradient(180deg,#f0fdf4,#fff);border:1px solid #bbf7d0}
+.supbg h3{border-bottom-color:#dcfce7}
+.supbg p{margin:0;font-size:.86rem;color:#374151}
+.wa{display:block;text-align:center;text-decoration:none;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-weight:bold;font-size:.95rem;margin-top:12px;box-shadow:0 6px 14px rgba(37,211,102,.28);cursor:pointer}
+.wa:active{transform:scale(.98)}
+.wauser{display:block;text-align:center;font-size:.8rem;color:#166534;margin-top:8px;direction:ltr}
+.wahint{margin:10px 0 0;font-size:.8rem;color:#4b5563;text-align:center}
 #jsok{display:none;background:#dcfce7;color:#166534;text-align:center;padding:6px;font-size:.8rem;font-weight:bold}
 </style>
 </head>
@@ -73,6 +80,12 @@ th{background:#f9fafb}
     <button type="button" class="mc" id="btn-print"><div class="iw c4">🖨️</div><b>چاپ سریع</b><span>پیش‌نمایش</span></button>
     <button type="button" class="mc" id="btn-calib"><div class="iw c5">⚙️</div><b>کالیبراسیون</b><span>تنظیم چاپ</span></button>
     <button type="button" class="mc" id="btn-backup"><div class="iw c6">☁️</div><b>پشتیبان</b><span>تهیه و بازیابی</span></button>
+  </div>
+  <div class="card supbg">
+    <h3>دریافت کلید فعال‌سازی</h3>
+    <p>برای دریافت کلید فعال‌سازی، در واتساپ به ما پیام بدهید. شناسه دستگاه شما خودکار در متن پیام نوشته می‌شود و کلید برایتان ارسال می‌شود.</p>
+    <a class="wa" id="wa-home" href="https://wa.me/hamidreza_masoudian">💬 پیام در واتساپ برای دریافت کلید</a>
+    <span class="wauser">@hamidreza_masoudian</span>
   </div>
 </section>
 
@@ -181,6 +194,8 @@ th{background:#f9fafb}
     <button type="button" class="m" style="width:100%;margin:8px 0" id="do-copyid">کپی شناسه</button>
     <label>کلید</label><input id="lkey" placeholder="XXXXXX-XXXXXX-XXXXXX-XXXXXX">
     <button type="button" class="p" style="width:100%;margin-top:10px" id="do-activate">فعال‌سازی</button>
+    <a class="wa" id="wa-act" href="https://wa.me/hamidreza_masoudian">💬 دریافت کلید از واتساپ</a>
+    <p class="wahint">شناسه دستگاه را در واتساپ برای ما بفرستید تا کلید فعال‌سازی را دریافت کنید.</p>
   </div>
 </div>
 <div id="rmodal" class="modal">
@@ -281,6 +296,12 @@ function mid() {
   } catch (e) {
     return "DEVICEFALLBACK00000001";
   }
+}
+
+var WAUSER = "hamidreza_masoudian";
+function waHref() {
+  var msg = "سلام، من از اپ چک‌یار پیام می‌دهم.\nشناسه دستگاه من: " + mid() + "\nلطفاً کلید فعال‌سازی را برایم بفرستید.";
+  return "https://wa.me/" + WAUSER + "?text=" + encodeURIComponent(msg);
 }
 
 function checkAct() {
@@ -527,7 +548,7 @@ function printCheque() {
   w.document.open();
   w.document.write("<html dir=\"rtl\"><head><meta charset=\"utf-8\"><style>body{margin:0;font-family:Tahoma}#cbox{width:170mm;height:85mm;position:relative}.pr{position:absolute;font-weight:800;background:transparent!important}@page{size:170mm 85mm;margin:0}</style></head><body>");
   w.document.write($("cbox").outerHTML);
-  w.document.write(openTag + "setTimeout(function(){window.print();},350);" + closeTag);
+  w.document.write(openTag + "setTimeout(function(){window.print();},350);" + openTag.replace("<","</"));
   w.document.write("</body></html>");
   w.document.close();
 }
@@ -668,6 +689,10 @@ function boot() {
     r.readAsText(f);
     e.target.value = "";
   });
+
+  var wa1 = $("wa-home"), wa2 = $("wa-act");
+  if (wa1) wa1.href = waHref();
+  if (wa2) wa2.href = waHref();
 
   if (checkAct()) {
     applyPos();
